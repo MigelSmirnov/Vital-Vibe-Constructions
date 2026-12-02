@@ -36,3 +36,6 @@ Synthetic fixtures: fixed/range/from/on_request, invalid bounds, missing prices,
 
 ## R11 Owner-approved price authority (2026-12-02)
 Users MAY supply their own material prices. The server MUST label these as user-provided, not verified company prices, in calculations and exports. Company work rates MUST originate exclusively from the approved public catalog and applicable approved rules. The model MUST NOT override company labor rates or invent coefficients. If no applicable work rate exists, return unresolved/on_request rather than fabricate a company price. User material inputs require unit, currency/tax basis and finite nonnegative amount validation; exact schema remains open. This decision resolves user material price permission, not discount authority or tax policy.
+
+## R12 Owner-approved discount authority
+Preserve discount calculation capability. Public callers cannot assign discounts to company work rates. Company promotions must originate from approved published catalog rules. User-provided material prices may reflect store discounts, labelled as user-provided; do not apply a discount twice to an already discounted price. Validate discount bounds and define exact calculation order in contracts. No change to internal PresuPro. Tax policy remains open.
