@@ -39,3 +39,6 @@ Users MAY supply their own material prices. The server MUST label these as user-
 
 ## R12 Owner-approved discount authority
 Preserve discount calculation capability. Public callers cannot assign discounts to company work rates. Company promotions must originate from approved published catalog rules. User-provided material prices may reflect store discounts, labelled as user-provided; do not apply a discount twice to an already discounted price. Validate discount bounds and define exact calculation order in contracts. No change to internal PresuPro. Tax policy remains open.
+
+## R13 Owner-approved public IVA policy
+Default indicative company work calculations to standard Spanish IVA 21%. Potential reduced 10% treatment is informational pending company confirmation of statutory eligibility; public callers cannot select reduced or zero tax arbitrarily. Preserve internal calculation capability for multiple rates. Each price records included/excluded/unknown tax basis; never add IVA twice or silently assume unknown basis. Exports distinguish net, IVA and gross, including uncertainty where tax basis is unknown. User-supplied material prices retain their declared tax basis. Exact normalization and rounding contracts and legal eligibility review remain pending. This is product policy, not a determination of tax eligibility.
