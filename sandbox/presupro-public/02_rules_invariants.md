@@ -1,0 +1,35 @@
+# State 2 — Rules & Invariants
+Status: draft; mixed pricing and single Python authority owner-approved. Other rules proposed pending review. Discovery remains open.
+
+## R01 Pricing modes
+Preserve upstream from and range semantics. Proposed fixed and on_request additions; conditional applicability is orthogonal to mode, not necessarily another enum. from is a lower bound, never a guaranteed total. range requires valid ordered endpoints. fixed requires an approved rate and matching conditions. on_request has no numeric price. Never invent rates or coefficients. Invalid catalog data fails publication or is explicitly quarantined.
+
+## R02 Applicability
+Match approved work rate to unit, scope, material/format, execution conditions and relevant coefficients. Ask for missing facts; do not silently select cheapest rate. Conditions may remain descriptive until machine-readable predicates are reviewed. Only approved applicable coefficients may be used; composition, order and exclusions require explicit contracts. Do not infer universal tile rates.
+
+## R03 Price provenance
+Each item distinguishes catalog rate, approved material offer, user assumption and unknown. Store catalog version and resolved public price/tax basis. No internal cost or margin disclosure. User assumptions cannot be represented as company quotes. Public price basis and tier allowlist require owner review.
+
+## R04 Calculation authority
+Python backend alone computes totals. Preserve upstream quantity/waste, discounts, tax override, labor/material separation and intermediate rounding where applicable. Public selling price replaces internal margin inputs; compare equivalent inputs using synthetic parity fixtures. Exact discount permissions and tax treatment remain open. No double IVA; do not assume eligibility for reduced rates.
+
+## R05 Uncertainty
+Distinguish exact, bounded range, lower bound and unpriced. Aggregate bounds only for compatible known inputs; missing upper bound stays unknown, not zero. Missing price/quantity or unresolved applicability must be visible. Partial totals explicitly labelled and never presented as complete quote. No invented midpoint. Exact aggregation and rounding contracts deferred.
+
+## R06 Scope and packages
+Preserve inclusions/exclusions, labor/material flags and units. Do not double-count package components or included materials. Package decomposition and coefficient references must resolve against approved catalog. Missing references block publication or require explicit reviewed removal.
+
+## R07 Catalog publication
+Clean positive allowlist of public fields and records, including nested relations. Visibility flags alone insufficient. No private cost/margin fields, raw scrape payloads or internal identifiers that expose sensitive data. Validate ranges, units, references, tax basis, localized text and version. Read-only runtime. Catalog updates cannot silently reprice drafts; choose snapshots or version retention before implementation.
+
+## R08 Draft lifecycle
+Server-generated ID and verified owner scope for every operation. No model-controlled ownership, expiry or official status. Proposed 7-day inactivity expiry, 5 drafts, 100 calls/day; configurable and subject to load tests. Explicit delete and expiry cover exports; backup retention to be defined. No required contact details. Concurrency policy pending.
+
+## R09 Export and inquiry
+Exports reflect authoritative calculation and uncertainty, catalog date/version, indicative status and assumptions. Authorized retrieval only. WhatsApp link prepared by server, user sends manually. No secret in URL, no automatic data transfer.
+
+## R10 Isolation and resource limits
+No Registry/Holded/internal API or DB access, no hosted AI, no admin catalog tools. Bound payloads, rate and concurrency; global overload protection. No draft contents or tokens in logs. Failure isolated from internal operations.
+
+## Verification and open gates
+Synthetic fixtures: fixed/range/from/on_request, invalid bounds, missing prices, unit mismatch, coefficient applicability, package double counting, IVA basis, rounding, cross-owner access, expiry and overload. Upstream seed and frontend display inspected statically; no runtime tests or data publication. Exact pricing modes, conditions schema, coefficients composition, tax/discount policy and public catalog content require review before State 6. No source code transferred.
