@@ -57,3 +57,6 @@ Prepare WhatsApp message/link and allow user to download PDF for manual attachme
 
 ## Open review — R15 quota sizing
 Owner questioned whether 100 MCP calls/day suffice. Keep current approved default until revised decision. Proposed 500 calls/day, separate 20 exports/day, configurable burst/concurrency/global protection and batch operations. Numbers are estimates, not measured capacity. Load test and usage metrics without draft content required.
+
+## R18 Owner-approved revised quota (supersedes R15 daily call default)
+Use configurable default 500 MCP tool calls per verified owner per day, with separate proposed/approved-in-context export ceiling of 20 per day. Retain five active drafts and seven-day inactivity retention. Batch catalog lookups and aggregate updates to reduce calls. Enforce quotas at authoritative service boundary so HTTP access cannot bypass them; exact counting, burst/concurrency and retry policy pending. Global overload protection remains mandatory. Capacity not measured; validate with load tests. The R15 100-call value is historical and no longer current.
