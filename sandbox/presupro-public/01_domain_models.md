@@ -37,3 +37,6 @@ Confirm public price basis (fixed/range/unknown, tax inclusion), allowed discoun
 
 ## Owner decision — mixed pricing
 Approved: combine fixed rates and conditional ranges; no universal per-m2 rate for a heterogeneous work category. Tile installation is an example where actual price depends on tile and execution conditions. Catalog must preserve price_mode, applicable conditions, scope and approved coefficients; exact rate selection and unresolved-condition behavior belong to State 2. Do not invent rates or coefficients. The owner's examples are not approved catalog entries. Numeric values and tax basis require reviewed catalog evidence.
+
+## M09 Dynamic requirements collection (owner agreed)
+Preserve descriptive catalog conditions; add reviewed structured requirement definitions only where necessary. Proposed fields: stable parameter key, localized prompt/description, value type, unit/options, applicability and required-for-resolution flag. Draft facts distinguish user-confirmed, inferred/assumed and unknown values; preserve provenance and allow correction. Missing requirements are returned by server, not invented by model. Exact schema and predicate semantics remain open. No universal questionnaire or hosted chat.
