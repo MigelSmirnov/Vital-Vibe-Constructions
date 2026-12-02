@@ -51,3 +51,9 @@ Free public MVP. Configurable defaults: seven days of draft inactivity, five sim
 
 ## R16 Owner-approved federated sign-in
 Offer Google and Microsoft sign-in without separate local password registration. Use a standards-compliant OAuth authorization server for MCP access, with federated identity via OIDC or equivalent verified provider identity. Bind pseudonymous owner to verified issuer/subject, never email alone or AI-supplied identity. Validate access token issuer, audience, expiry and scope; do not pass upstream provider tokens through as PresuPro access tokens. Same verified account may resume its own drafts across supported AI clients; no automatic cross-provider account linking. No required phone/address, Registry creation or marketing enrollment. Provider/broker selection, client compatibility, token lifecycle, identity mapping retention and privacy review remain technical gates. No implementation or provider configuration performed.
+
+## R17 Owner-approved manual quote handoff
+Prepare WhatsApp message/link and allow user to download PDF for manual attachment and sending. No automatic transfer to Registry, CRM or company messaging. No required contact details before handoff; identity provider processing is separate. Contact config and privacy-safe message contents require implementation review.
+
+## Open review — R15 quota sizing
+Owner questioned whether 100 MCP calls/day suffice. Keep current approved default until revised decision. Proposed 500 calls/day, separate 20 exports/day, configurable burst/concurrency/global protection and batch operations. Numbers are estimates, not measured capacity. Load test and usage metrics without draft content required.
