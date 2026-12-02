@@ -33,3 +33,6 @@ No Registry/Holded/internal API or DB access, no hosted AI, no admin catalog too
 
 ## Verification and open gates
 Synthetic fixtures: fixed/range/from/on_request, invalid bounds, missing prices, unit mismatch, coefficient applicability, package double counting, IVA basis, rounding, cross-owner access, expiry and overload. Upstream seed and frontend display inspected statically; no runtime tests or data publication. Exact pricing modes, conditions schema, coefficients composition, tax/discount policy and public catalog content require review before State 6. No source code transferred.
+
+## R11 Owner-approved price authority (2026-12-02)
+Users MAY supply their own material prices. The server MUST label these as user-provided, not verified company prices, in calculations and exports. Company work rates MUST originate exclusively from the approved public catalog and applicable approved rules. The model MUST NOT override company labor rates or invent coefficients. If no applicable work rate exists, return unresolved/on_request rather than fabricate a company price. User material inputs require unit, currency/tax basis and finite nonnegative amount validation; exact schema remains open. This decision resolves user material price permission, not discount authority or tax policy.
