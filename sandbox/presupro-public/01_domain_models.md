@@ -34,3 +34,6 @@ Upstream money, material/store/product/price snapshot models: adapt public proje
 
 ## Review gates
 Confirm public price basis (fixed/range/unknown, tax inclusion), allowed discounts, user-supplied prices, catalog revision semantics, draft lifecycle and identity retention. Validate against upstream tests with synthetic fixtures. No production data copied, no tests run, no deployment.
+
+## Owner decision — mixed pricing
+Approved: combine fixed rates and conditional ranges; no universal per-m2 rate for a heterogeneous work category. Tile installation is an example where actual price depends on tile and execution conditions. Catalog must preserve price_mode, applicable conditions, scope and approved coefficients; exact rate selection and unresolved-condition behavior belong to State 2. Do not invent rates or coefficients. The owner's examples are not approved catalog entries. Numeric values and tax basis require reviewed catalog evidence.
