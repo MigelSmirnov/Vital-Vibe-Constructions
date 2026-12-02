@@ -16,7 +16,7 @@ Suggested discovery artifacts: UPSTREAM.md (public-safe provenance only), migrat
 
 ## 3. Invariants
 - Public runtime cannot access internal databases, APIs, credentials or customer records; failure cannot affect internal operations.
-- All authoritative arithmetic is performed by program logic, not the LLM.
+- All authoritative arithmetic is performed by a single Python backend calculation engine (owner-approved). Neither MCP, frontend nor LLM implements independent estimate arithmetic. JavaScript is discovery evidence only; do not port the UI. Reconcile useful frontend-only rules explicitly before adopting them.
 - Every draft operation, including export and deletion, enforces verified owner scope server-side.
 - Public catalog is immutable through MCP; no administrative tools.
 - No internal tokens exposed to clients; no production SQLite files, real estimates, secrets, internal costs or margin data in public Git history.
