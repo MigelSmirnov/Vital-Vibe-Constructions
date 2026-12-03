@@ -26,3 +26,6 @@ Synthetic forbidden calculation-to-storage import fails; unregistered module/too
 
 ## Open
 Owner approval of lightweight process, private upstream evidence location, exact CI integration and source inventory. No tests run; no tools installed; no production changes. Existing website handoff/session-state updates remain pending.
+
+## Owner decision
+Approved: PresuPro Public is the first Architecture Control pilot. Full Workbench/Factory admission is not mandatory for this pilot; retain existing product decisions, discovery, explicit migration coverage, security review, parity and CI gates. Concrete contracts live in typed code and tests. Do not generalize to other projects before pilot evidence. Implementation remains pending; no gate is considered passed merely by this approval.
