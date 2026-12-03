@@ -1,18 +1,18 @@
-version: 88
+version: 89
 updated_at: 2026-12-03
 presupro_public_pilot:
   branch: agent/presupro-public
   status: tooling-draft-unverified
   manifest_commit: cebb4311d22862b82c77926f052a89f4d52018d6
   index_commit: 18f4452693155b80510486076fb688841f01e8bb
-  tests: initial-eight-pass-extended-pending
+  tests: initial-eight-and-extended-twelve-pass
   extended_ci_commit: 792d36b1ee5d52b2a885034dcf1037dac71ed510
   readiness: blocked-pending-product-evidence
   checker_commit: 13eef28c46a9cbeb40801d4998058f5831f790ee
   tooling_ci_run: 47119794086
   generated_graph: not-run-no-application-source
   deployment_performed: false
-  next: verify-extended-ci-runtime-discovery-private-inventory
+  next: harden-index-and-checker-runtime-discovery-private-inventory
 project_tracking_article_20261028:
   status: prepared-not-deployed
   article_id: article-project-tracking
