@@ -15,6 +15,8 @@
 
 ## Текущая точка
 
+- PresuPro pilot: initial structural checker, eight synthetic tests, repository-local engineering skills and branch-scoped CI committed. CI run 47119794086 started; result not yet verified. Public surface, migration dispositions, rule-test mapping, index freshness and private inventory remain pending. No application source or deployment.
+
 - PresuPro Public pilot: architecture manifest and static AST index/graph generator committed in sandbox/presupro-public (cebb431, 18f4452). No application source yet; no generated graph or tests executed. Next: review manifest/scopes, implement checker and tests, run repository checks, complete private upstream inventory before migration. No deployment or main changes.
 
 - Статья VVC-ART-004 «Как следить за ремонтом и понимать, на что уходят деньги» перенесена из черновика PR #10 в публичные таблицы на ES/EN/RU (английский перевод новый). Скриншот поста из Facebook заменён прямым снимком демо-кабинета; на фото чеков размыт штамп поставщика. Проверки прошли, на VPS не выкладывалось. См. [запись](../architecture/project-tracking-publication-20261028.md).
