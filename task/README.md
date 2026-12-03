@@ -15,6 +15,8 @@
 
 ## Текущая точка
 
+- PresuPro: hardened AST indexer against missing internal import targets and duplicate module names (41c9475, 72dcd57). All 14 synthetic tests passed CI run 47121699853. Private upstream access not established in this session; callable inventory and runtime/product evidence remain pending. No deployment.
+
 - PresuPro pilot: initial 8 synthetic tests passed CI run 47119794086. Added preliminary migration map (26 groups), rule mapping (18 rules), readiness checker, MCP name comparison, index freshness and four extended tests. Extended CI run 47121049245 passed all 12 synthetic tests. Runtime discovery, typed public contracts, private callable inventory and product evidence remain pending; readiness is advisory in pilot CI, not a release gate. No deployment.
 
 - PresuPro pilot: initial structural checker, eight synthetic tests, repository-local engineering skills and branch-scoped CI committed. CI run 47119794086 started; result not yet verified. Public surface, migration dispositions, rule-test mapping, index freshness and private inventory remain pending. No application source or deployment.
