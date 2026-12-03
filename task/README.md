@@ -15,6 +15,8 @@
 
 ## Текущая точка
 
+- PresuPro pilot: initial 8 synthetic tests passed CI run 47119794086. Added preliminary migration map (26 groups), rule mapping (18 rules), readiness checker, MCP name comparison, index freshness and four extended tests. Extended CI result pending verification. Runtime discovery, typed public contracts, private callable inventory and product evidence remain pending; readiness is advisory in pilot CI, not a release gate. No deployment.
+
 - PresuPro pilot: initial structural checker, eight synthetic tests, repository-local engineering skills and branch-scoped CI committed. CI run 47119794086 started; result not yet verified. Public surface, migration dispositions, rule-test mapping, index freshness and private inventory remain pending. No application source or deployment.
 
 - PresuPro Public pilot: architecture manifest and static AST index/graph generator committed in sandbox/presupro-public (cebb431, 18f4452). No application source yet; no generated graph or tests executed. Next: review manifest/scopes, implement checker and tests, run repository checks, complete private upstream inventory before migration. No deployment or main changes.
