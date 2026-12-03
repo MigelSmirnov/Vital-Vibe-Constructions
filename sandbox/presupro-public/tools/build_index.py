@@ -71,10 +71,14 @@ def build(source, manifest):
         raise ValueError("Source directory does not exist: " + str(source))
     scopes = {k: v["path"].replace("/", ".") for k, v in manifest["modules"].items()}
     files = []
+    paths = sorted(source.rglob("*.py"))
+    known_modules = {module_name(p.relative_to(source)) for p in paths}
+    if len(known_modules) != len(paths):
+        raise ValueError("Duplicate Python module names")
     edges = set()
     external = set()
     unresolved = []
-    for path in sorted(source.rglob("*.py")):
+    for path in paths:
         if path.is_symlink() or any(p.is_symlink() for p in path.parents if p != source and source in p.parents):
             raise ValueError("Symlink in source tree: " + str(path))
         rel = path.relative_to(source)
@@ -90,6 +94,9 @@ def build(source, manifest):
             target = imp["target"]
             candidate = target + "." + imp["member"] if imp.get("member") else target
             dest = owner(candidate, scopes) or owner(target, scopes)
+            internal = target == manifest["package"] or target.startswith(manifest["package"] + ".")
+            if internal and target not in known_modules and candidate not in known_modules:
+                unresolved.append({"file": rel.as_posix(), "line": imp["line"], "reason": "missing internal import target", "target": target})
             if dest and origin and dest != origin:
                 edges.add((origin, dest))
             elif not dest:
