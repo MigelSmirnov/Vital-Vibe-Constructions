@@ -1,14 +1,16 @@
-version: 86
+version: 87
 updated_at: 2026-12-03
 presupro_public_pilot:
   branch: agent/presupro-public
   status: tooling-draft-unverified
   manifest_commit: cebb4311d22862b82c77926f052a89f4d52018d6
   index_commit: 18f4452693155b80510486076fb688841f01e8bb
-  tests: not-run
+  tests: ci-started-result-unverified
+  checker_commit: 13eef28c46a9cbeb40801d4998058f5831f790ee
+  tooling_ci_run: 47119794086
   generated_graph: not-run-no-application-source
   deployment_performed: false
-  next: checker-tests-private-inventory
+  next: public-surface-migration-rule-test-mapping-index-freshness-private-inventory
 project_tracking_article_20261028:
   status: prepared-not-deployed
   article_id: article-project-tracking
