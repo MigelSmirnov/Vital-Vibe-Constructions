@@ -1,0 +1,29 @@
+name: PresuPro architecture pilot
+on:
+  push:
+    branches: [agent/presupro-public]
+    paths:
+      - 'sandbox/presupro-public/**'
+      - '.github/workflows/presupro-architecture.yml'
+permissions:
+  contents: read
+jobs:
+  tooling:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sandbox/presupro-public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Check application when present
+        run: |
+          if [ -d src ]; then
+            python tools/build_index.py
+            python tools/check_architecture.py
+          else
+            echo '::notice::Application source absent; only synthetic tooling tests run.'
+          fi
