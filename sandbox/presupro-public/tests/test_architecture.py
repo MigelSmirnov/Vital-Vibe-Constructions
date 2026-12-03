@@ -52,6 +52,16 @@ class ArchitectureTests(unittest.TestCase):
         self.write("calculation.py", "from .models import Estimate\n")
         self.assertTrue(any("Cycle in observed" in e for e in check(self.source, self.manifest)))
 
+    def test_missing_internal_target(self):
+        self.write("calculation.py", "from .models import Estimate\n")
+        self.assertTrue(any("missing internal import target" in e for e in check(self.source, self.manifest)))
+
+    def test_duplicate_module_name(self):
+        self.write("models.py", "pass\n")
+        self.write("models/__init__.py", "pass\n")
+        with self.assertRaisesRegex(ValueError, "Duplicate Python module"):
+            build(self.source, self.manifest)
+
     def test_empty(self):
         with self.assertRaises(ValueError):
             build(self.source, self.manifest)
