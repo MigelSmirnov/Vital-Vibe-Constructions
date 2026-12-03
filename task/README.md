@@ -15,6 +15,8 @@
 
 ## Текущая точка
 
+- PresuPro Public pilot: architecture manifest and static AST index/graph generator committed in sandbox/presupro-public (cebb431, 18f4452). No application source yet; no generated graph or tests executed. Next: review manifest/scopes, implement checker and tests, run repository checks, complete private upstream inventory before migration. No deployment or main changes.
+
 - Статья VVC-ART-004 «Как следить за ремонтом и понимать, на что уходят деньги» перенесена из черновика PR #10 в публичные таблицы на ES/EN/RU (английский перевод новый). Скриншот поста из Facebook заменён прямым снимком демо-кабинета; на фото чеков размыт штамп поставщика. Проверки прошли, на VPS не выкладывалось. См. [запись](../architecture/project-tracking-publication-20261028.md).
 
 - По подтверждению владельца production работает на VPS. Последний релиз, **зафиксированный в документации**, — `20261019-a1e18f7`; актуальный symlink на сервере в этой документационной ревизии не проверялся. Историческая инструкция переноса — [003](003-vps-cutover.md), не текущий план запуска.
