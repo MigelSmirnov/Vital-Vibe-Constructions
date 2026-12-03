@@ -1,5 +1,14 @@
-version: 85
-updated_at: 2026-10-28T00:00:00Z
+version: 86
+updated_at: 2026-12-03
+presupro_public_pilot:
+  branch: agent/presupro-public
+  status: tooling-draft-unverified
+  manifest_commit: cebb4311d22862b82c77926f052a89f4d52018d6
+  index_commit: 18f4452693155b80510486076fb688841f01e8bb
+  tests: not-run
+  generated_graph: not-run-no-application-source
+  deployment_performed: false
+  next: checker-tests-private-inventory
 project_tracking_article_20261028:
   status: prepared-not-deployed
   article_id: article-project-tracking
