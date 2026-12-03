@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "status": "provisional-unverified",
+  "source_root": "src",
+  "package": "presupro_public",
+  "modules": {
+    "models": {
+      "path": "presupro_public/models",
+      "allowed_dependencies": [],
+      "owns_rules": []
+    },
+    "calculation": {
+      "path": "presupro_public/calculation",
+      "allowed_dependencies": [
+        "models"
+      ],
+      "owns_rules": [
+        "R04",
+        "R05",
+        "R13"
+      ]
+    },
+    "catalog": {
+      "path": "presupro_public/catalog",
+      "allowed_dependencies": [
+        "models",
+        "catalog_repository"
+      ],
+      "owns_rules": [
+        "R01",
+        "R02",
+        "R03",
+        "R06",
+        "R11",
+        "R12"
+      ]
+    },
+    "catalog_repository": {
+      "path": "presupro_public/catalog_repository",
+      "allowed_dependencies": [
+        "models"
+      ],
+      "owns_rules": []
+    },
+    "catalog_publication": {
+      "path": "presupro_public/catalog_publication",
+      "allowed_dependencies": [
+        "models"
+      ],
+      "owns_rules": [
+        "R07"
+      ]
+    },
+    "identity": {
+      "path": "presupro_public/identity",
+      "allowed_dependencies": [
+        "models"
+      ],
+      "owns_rules": [
+        "R16"
+      ]
+    },
+    "draft_repository": {
+      "path": "presupro_public/draft_repository",
+      "allowed_dependencies": [
+        "models"
+      ],
+      "owns_rules": []
+    },
+    "estimate_service": {
+      "path": "presupro_public/estimate_service",
+      "allowed_dependencies": [
+        "models",
+        "calculation",
+        "catalog",
+        "draft_repository"
+      ],
+      "owns_rules": [
+        "R08",
+        "R14"
+      ]
+    },
+    "export_renderer": {
+      "path": "presupro_public/export_renderer",
+      "allowed_dependencies": [
+        "models"
+      ],
+      "owns_rules": []
+    },
+    "export_service": {
+      "path": "presupro_public/export_service",
+      "allowed_dependencies": [
+        "models",
+        "estimate_service",
+        "export_renderer",
+        "draft_repository"
+      ],
+      "owns_rules": [
+        "R09"
+      ]
+    },
+    "quote_handoff": {
+      "path": "presupro_public/quote_handoff",
+      "allowed_dependencies": [
+        "models",
+        "estimate_service"
+      ],
+      "owns_rules": [
+        "R17"
+      ]
+    },
+    "maintenance": {
+      "path": "presupro_public/maintenance",
+      "allowed_dependencies": [
+        "models",
+        "draft_repository"
+      ],
+      "owns_rules": []
+    },
+    "api": {
+      "path": "presupro_public/api",
+      "allowed_dependencies": [
+        "models",
+        "identity",
+        "catalog",
+        "estimate_service",
+        "export_service",
+        "quote_handoff"
+      ],
+      "owns_rules": []
+    },
+    "mcp": {
+      "path": "presupro_public/mcp",
+      "allowed_dependencies": [],
+      "owns_rules": []
+    },
+    "runtime": {
+      "path": "presupro_public/runtime",
+      "allowed_dependencies": [
+        "models",
+        "calculation",
+        "catalog",
+        "catalog_repository",
+        "identity",
+        "draft_repository",
+        "estimate_service",
+        "export_renderer",
+        "export_service",
+        "quote_handoff",
+        "maintenance",
+        "api",
+        "mcp"
+      ],
+      "owns_rules": [
+        "R10",
+        "R15",
+        "R18"
+      ]
+    }
+  },
+  "public_mcp_tools": [
+    "list_categories",
+    "search_work_rates",
+    "get_work_rate",
+    "search_materials",
+    "list_packages",
+    "get_package",
+    "get_pricing_rules",
+    "create_estimate",
+    "list_my_estimates",
+    "get_estimate",
+    "update_estimate",
+    "calculate_estimate",
+    "delete_estimate",
+    "export_estimate",
+    "request_quote"
+  ],
+  "forbidden_internal_integrations": [
+    "registry",
+    "holded",
+    "cabinet",
+    "billing",
+    "invoicing"
+  ],
+  "transport_edges": [
+    {
+      "from": "mcp",
+      "to": "api",
+      "protocol": "HTTPS"
+    }
+  ],
+  "notes": [
+    "Path scopes proposed; module may be a .py file or package directory.",
+    "MCP HTTP dependency is not a Python import.",
+    "R14 repricing operation and batch lookup contracts pending.",
+    "External dependency allowlist and rule-to-test mapping pending checker phase."
+  ]
+}
