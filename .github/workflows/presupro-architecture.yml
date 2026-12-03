@@ -24,6 +24,12 @@ jobs:
           if [ -d src ]; then
             python tools/build_index.py
             python tools/check_architecture.py
+            python tools/check_index_freshness.py
           else
             echo '::notice::Application source absent; only synthetic tooling tests run.'
+          fi
+      - name: Report migration readiness (pilot only)
+        run: |
+          if ! python tools/check_readiness.py; then
+            echo '::warning::Migration readiness is not established; pilot tooling success is not release acceptance.'
           fi
