@@ -1,7 +1,7 @@
 # HANDOFF
 
-Version: 81
-Updated: 2026-10-28
+Version: 82
+Updated: 2026-12-03
 
 ## Session rule
 
@@ -11,6 +11,10 @@ Every working session must end by updating:
 - `architecture/session-state.yaml`
 
 This is a living handoff. Historical detail belongs in commits and architecture artifacts.
+
+## PresuPro Public — 2026-12-03
+
+PresuPro Public pilot: architecture manifest and static AST index/graph generator committed in sandbox/presupro-public (cebb431, 18f4452). No application source yet; no generated graph or tests executed. Next: review manifest/scopes, implement checker and tests, run repository checks, complete private upstream inventory before migration. No deployment or main changes.
 
 ## Start here
 
