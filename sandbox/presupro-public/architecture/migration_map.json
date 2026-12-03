@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "status": "preliminary",
+  "callable_inventory_complete": false,
+  "groups": [
+    {
+      "id": "G01",
+      "group": "Estimate calculation service",
+      "proposed_disposition": "REUSE/ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G02",
+      "group": "Core models",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G03",
+      "group": "HTTP routes and entrypoint",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G04",
+      "group": "Configuration",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G05",
+      "group": "Seed and import scripts",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G06",
+      "group": "Storage connection, schema, mappers",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G07",
+      "group": "Estimate storage",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G08",
+      "group": "Materials, prices, stores storage",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G09",
+      "group": "Pricing catalog and seed storage",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G10",
+      "group": "Storage maintenance",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G11",
+      "group": "Material service",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G12",
+      "group": "Export service",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G13",
+      "group": "External store search, price adapters and refresh",
+      "proposed_disposition": "REVIEW",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G14",
+      "group": "Internal integrations and billing/invoicing",
+      "proposed_disposition": "EXCLUDE",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G15",
+      "group": "MCP server and documentation",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G16",
+      "group": "Hosted chat sidecar",
+      "proposed_disposition": "EXCLUDE",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G17",
+      "group": "Frontend calculation engine and pricing logic",
+      "proposed_disposition": "REVIEW",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G18",
+      "group": "Other frontend HTML/JS/docs",
+      "proposed_disposition": "REVIEW",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G19",
+      "group": "Catalog seeds, imports and prototype data",
+      "proposed_disposition": "REVIEW",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G20",
+      "group": "Prototype scripts/adapters/tests",
+      "proposed_disposition": "REVIEW",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G21",
+      "group": "Existing spec and architecture policy",
+      "proposed_disposition": "REVIEW",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G22",
+      "group": "Existing discovery documents",
+      "proposed_disposition": "REVIEW",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G23",
+      "group": "Calculation, pricing, API and hygiene tests",
+      "proposed_disposition": "ADAPT",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G24",
+      "group": "Integration, invoicing, hosted chat tests",
+      "proposed_disposition": "EXCLUDE/REVIEW",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G25",
+      "group": "Frontend tests",
+      "proposed_disposition": "REVIEW",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    },
+    {
+      "id": "G26",
+      "group": "New auth, expiry, quotas, WhatsApp and public delivery",
+      "proposed_disposition": "NEW",
+      "verified": false,
+      "target_modules": [],
+      "tests": []
+    }
+  ]
+}
