@@ -1,4 +1,4 @@
-version: 91
+version: 92
 updated_at: 2026-12-04
 presupro_public_pilot:
   branch: agent/presupro-public
@@ -21,7 +21,13 @@ presupro_public_pilot:
     synthetic_cases_proposed: 14
     new_tests_executed: false
     parity_verified: false
-  next: complete-private-callable-inventory-review-dispositions-and-runtime-discovery
+  spec_slice:
+    status: implemented-pending-committed-verification
+    tool_commit: 4d603b0
+    tests_commit: 15b8279
+    synthetic_prototype_tests_passed: 7
+    committed_ci_verified: false
+  next: verify-spec-slice-and-reconcile-private-callable-inventory
 project_tracking_article_20261028:
   status: prepared-not-deployed
   article_id: article-project-tracking
