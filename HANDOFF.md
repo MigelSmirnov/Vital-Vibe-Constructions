@@ -1,7 +1,7 @@
 # HANDOFF
 
-Version: 86
-Updated: 2026-12-03
+Version: 87
+Updated: 2026-12-04
 
 ## Session rule
 
@@ -21,6 +21,8 @@ PresuPro pilot: initial structural checker, eight synthetic tests, repository-lo
 PresuPro pilot: initial 8 synthetic tests passed CI run 47119794086. Added preliminary migration map (26 groups), rule mapping (18 rules), readiness checker, MCP name comparison, index freshness and four extended tests. Extended CI run 47121049245 passed all 12 synthetic tests. Runtime discovery, typed public contracts, private callable inventory and product evidence remain pending; readiness is advisory in pilot CI, not a release gate. No deployment.
 
 PresuPro: hardened AST indexer against missing internal import targets and duplicate module names (41c9475, 72dcd57). All 14 synthetic tests passed CI run 47121699853. Private upstream access not established in this session; callable inventory and runtime/product evidence remain pending. No deployment.
+
+PresuPro Discovery (2026-12-04): private source read access restored; owner-approved Architecture Control proposal reviewed. Prior discovery reports and current calculation/models/browser code inspected. Public-safe verification plan now contains P01–P14 (7bea618); backend/browser/export consistency and missing-price semantics require explicit verification. Owner-reported 54 Python/JS files; complete private callable inventory and pinned parity evidence still pending. No new tests executed, application source or deployment. Next: finish private callable inventory and review dispositions before typed public contracts.
 
 ## Start here
 
