@@ -1,6 +1,6 @@
 # HANDOFF
 
-Version: 90
+Version: 91
 Updated: 2026-12-04
 
 ## Session rule
@@ -29,6 +29,8 @@ PresuPro: added independent read-only Factory-style spec slice (4d603b0) and sev
 PresuPro: spec slice committed CI verified (run 47389361659, unittest step success). Added advisory owner-qualified spec/AST reconciliation (a75a6c9) and seven synthetic tests (1108f19), new CI pending verification. Explicit upstream owner mapping and private inventory still required; no signature/parity or migration gate passed. No product or deployment changes.
 
 PresuPro: reconciliation CI success (run 47393411473). Read-only preliminary top-level declaration comparison covered all 24 canonical module paths. This was a connector text scan, not execution of AST reconciliation; constants, nested callables, signatures, dependencies and non-spec files remain to be reviewed. Detailed findings remain private. Next: run actual AST reconciliation on a pinned private checkout with explicit owner mapping; complete full-tree inventory. No product or deployment changes.
+
+PresuPro: added read-only local discovery orchestrator (c3533ea) and six synthetic tests (8509014). Uses canonical module paths, existing AST visitor, uppercase constant declarations, spec slice and reconciliation; lists JS files for separate review. Reports private evidence to stdout only. CI and real private checkout execution pending; no inventory completion or migration approval. Next: verify CI, run on pinned private checkout with report outside public repo, review signatures and dependencies.
 
 ## Start here
 
