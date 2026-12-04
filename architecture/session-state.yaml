@@ -1,4 +1,4 @@
-version: 93
+version: 94
 updated_at: 2026-12-04
 presupro_public_pilot:
   branch: agent/presupro-public
@@ -28,11 +28,14 @@ presupro_public_pilot:
     committed_ci_verified: true
     ci_run: 47389361659
   reconciliation:
-    status: implemented-pending-ci-verification
+    status: committed-ci-success
     tool_commit: a75a6c9
     tests_commit: 1108f19
     synthetic_tests_added: 7
-  next: verify-reconciliation-ci-and-align-private-owner-mapping
+    ci_run: 47393411473
+    preliminary_spec_module_paths_reviewed: 24
+    actual_ast_reconciliation_executed: false
+  next: run-pinned-private-ast-reconciliation-and-full-tree-inventory
 project_tracking_article_20261028:
   status: prepared-not-deployed
   article_id: article-project-tracking
