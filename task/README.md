@@ -15,6 +15,8 @@
 
 ## Текущая точка
 
+- PresuPro: spec slice committed CI verified (run 47389361659, unittest step success). Added advisory owner-qualified spec/AST reconciliation (a75a6c9) and seven synthetic tests (1108f19), new CI pending verification. Explicit upstream owner mapping and private inventory still required; no signature/parity or migration gate passed. No product or deployment changes.
+
 - PresuPro: added independent read-only Factory-style spec slice (4d603b0) and seven synthetic tests (15b8279). Local prototype passed seven tests; committed version and CI not yet verified. Module-level declared one-hop edges and textual model references are advisory, not complete dependency or callable evidence. Private inputs/outputs must stay outside public repository. Next: verify committed tests, reconcile spec with source inventory; no application or policy changes.
 
 - PresuPro Discovery (2026-12-04): private source read access restored; owner-approved Architecture Control proposal reviewed. Prior discovery reports and current calculation/models/browser code inspected. Public-safe verification plan now contains P01–P14 (7bea618); backend/browser/export consistency and missing-price semantics require explicit verification. Owner-reported 54 Python/JS files; complete private callable inventory and pinned parity evidence still pending. No new tests executed, application source or deployment. Next: finish private callable inventory and review dispositions before typed public contracts.
