@@ -15,6 +15,8 @@
 
 ## Текущая точка
 
+- PresuPro: reconciliation CI success (run 47393411473). Read-only preliminary top-level declaration comparison covered all 24 canonical module paths. This was a connector text scan, not execution of AST reconciliation; constants, nested callables, signatures, dependencies and non-spec files remain to be reviewed. Detailed findings remain private. Next: run actual AST reconciliation on a pinned private checkout with explicit owner mapping; complete full-tree inventory. No product or deployment changes.
+
 - PresuPro: spec slice committed CI verified (run 47389361659, unittest step success). Added advisory owner-qualified spec/AST reconciliation (a75a6c9) and seven synthetic tests (1108f19), new CI pending verification. Explicit upstream owner mapping and private inventory still required; no signature/parity or migration gate passed. No product or deployment changes.
 
 - PresuPro: added independent read-only Factory-style spec slice (4d603b0) and seven synthetic tests (15b8279). Local prototype passed seven tests; committed version and CI not yet verified. Module-level declared one-hop edges and textual model references are advisory, not complete dependency or callable evidence. Private inputs/outputs must stay outside public repository. Next: verify committed tests, reconcile spec with source inventory; no application or policy changes.
