@@ -1,4 +1,4 @@
-version: 92
+version: 93
 updated_at: 2026-12-04
 presupro_public_pilot:
   branch: agent/presupro-public
@@ -22,12 +22,17 @@ presupro_public_pilot:
     new_tests_executed: false
     parity_verified: false
   spec_slice:
-    status: implemented-pending-committed-verification
+    status: committed-ci-success
     tool_commit: 4d603b0
     tests_commit: 15b8279
-    synthetic_prototype_tests_passed: 7
-    committed_ci_verified: false
-  next: verify-spec-slice-and-reconcile-private-callable-inventory
+    committed_ci_verified: true
+    ci_run: 47389361659
+  reconciliation:
+    status: implemented-pending-ci-verification
+    tool_commit: a75a6c9
+    tests_commit: 1108f19
+    synthetic_tests_added: 7
+  next: verify-reconciliation-ci-and-align-private-owner-mapping
 project_tracking_article_20261028:
   status: prepared-not-deployed
   article_id: article-project-tracking
