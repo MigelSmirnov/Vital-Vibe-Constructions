@@ -30,3 +30,20 @@ P01/P02 are independent public arithmetic examples, not claims of upstream parit
 - Keep public model and operation contracts provisional until approved.
 
 No application source added; no product tests executed; no deployment.
+
+## Discovery follow-up — 2026-12-04
+
+Static review confirms that legacy backend and browser calculations are not interchangeable. The public Python calculation must be authoritative; browser previews and export summaries must not introduce independent monetary results. Preserve approved public selling-price policy rather than reproducing internal pricing inputs.
+
+Additional proposed synthetic checks (not executed):
+
+| Case | Contract to verify |
+|---|---|
+| P09 | Fractional quantity and waste: compare intermediate quantity normalization and cent rounding with the private reference using equivalent public selling prices. |
+| P10 | Multiple lines and sections: totals and tax breakdown reconcile with the authoritative line results, including cent-rounding boundaries. |
+| P11 | Missing labor or material price: unresolved status is preserved consistently in calculation, API and export. |
+| P12 | PDF/XLSX section and grand totals agree with the authoritative calculation, including waste and approved adjustments. |
+| P13 | Reject non-finite numeric inputs and invalid negative quantities at the authoritative boundary. |
+| P14 | Updating a draft preserves identity and distinguishes omitted fields from explicit empty collections; no implicit repricing. |
+
+These are proposed acceptance checks, not approved signatures or a rounding-policy change. Detailed upstream callable evidence must remain private. Inventory remains incomplete; no parity or runtime gate passed in this session.
