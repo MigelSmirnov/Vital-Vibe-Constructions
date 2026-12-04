@@ -1,8 +1,8 @@
-version: 90
-updated_at: 2026-12-03
+version: 91
+updated_at: 2026-12-04
 presupro_public_pilot:
   branch: agent/presupro-public
-  status: tooling-draft-unverified
+  status: discovery-in-progress
   manifest_commit: cebb4311d22862b82c77926f052a89f4d52018d6
   index_commit: 18f4452693155b80510486076fb688841f01e8bb
   tests: fourteen-synthetic-pass
@@ -13,7 +13,15 @@ presupro_public_pilot:
   tooling_ci_run: 47119794086
   generated_graph: not-run-no-application-source
   deployment_performed: false
-  next: checker-final-audit-private-inventory-runtime-discovery
+  discovery:
+    private_read_access: confirmed
+    reported_python_js_files: 54
+    callable_inventory_complete: false
+    verification_plan: sandbox/presupro-public/architecture/calculation-verification.md
+    synthetic_cases_proposed: 14
+    new_tests_executed: false
+    parity_verified: false
+  next: complete-private-callable-inventory-review-dispositions-and-runtime-discovery
 project_tracking_article_20261028:
   status: prepared-not-deployed
   article_id: article-project-tracking
