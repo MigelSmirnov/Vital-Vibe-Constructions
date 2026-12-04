@@ -1,4 +1,4 @@
-version: 94
+version: 95
 updated_at: 2026-12-04
 presupro_public_pilot:
   branch: agent/presupro-public
@@ -35,7 +35,13 @@ presupro_public_pilot:
     ci_run: 47393411473
     preliminary_spec_module_paths_reviewed: 24
     actual_ast_reconciliation_executed: false
-  next: run-pinned-private-ast-reconciliation-and-full-tree-inventory
+  discovery_orchestrator:
+    status: implemented-pending-ci
+    tool_commit: c3533ea
+    tests_commit: 8509014
+    synthetic_tests_added: 6
+    private_execution_verified: false
+  next: verify-discovery-ci-and-run-pinned-private-checkout
 project_tracking_article_20261028:
   status: prepared-not-deployed
   article_id: article-project-tracking
