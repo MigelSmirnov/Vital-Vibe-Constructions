@@ -15,6 +15,8 @@
 
 ## Текущая точка
 
+- PresuPro: added independent read-only Factory-style spec slice (4d603b0) and seven synthetic tests (15b8279). Local prototype passed seven tests; committed version and CI not yet verified. Module-level declared one-hop edges and textual model references are advisory, not complete dependency or callable evidence. Private inputs/outputs must stay outside public repository. Next: verify committed tests, reconcile spec with source inventory; no application or policy changes.
+
 - PresuPro Discovery (2026-12-04): private source read access restored; owner-approved Architecture Control proposal reviewed. Prior discovery reports and current calculation/models/browser code inspected. Public-safe verification plan now contains P01–P14 (7bea618); backend/browser/export consistency and missing-price semantics require explicit verification. Owner-reported 54 Python/JS files; complete private callable inventory and pinned parity evidence still pending. No new tests executed, application source or deployment. Next: finish private callable inventory and review dispositions before typed public contracts.
 
 - PresuPro: hardened AST indexer against missing internal import targets and duplicate module names (41c9475, 72dcd57). All 14 synthetic tests passed CI run 47121699853. Private upstream access not established in this session; callable inventory and runtime/product evidence remain pending. No deployment.
