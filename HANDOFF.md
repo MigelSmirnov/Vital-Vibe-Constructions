@@ -1,6 +1,6 @@
 # HANDOFF
 
-Version: 93
+Version: 94
 Updated: 2026-12-07
 
 ## Session rule
@@ -13,6 +13,8 @@ Every working session must end by updating:
 This is a living handoff. Historical detail belongs in commits and architecture artifacts.
 
 ## PresuPro Public — 2026-12-07
+
+Authenticated Streamable HTTP calculation and owner-scoped SQLite draft reads passed 40 local tests. The ASGI factory is `presupro_public.runtime:from_environment` (use `--factory --app-dir src` from the sandbox). Configure PRESUPRO_ISSUER, PRESUPRO_RESOURCE (HTTPS /mcp URL), PRESUPRO_PUBLIC_KEY_FILE (issuer RS256 public PEM), PRESUPRO_OWNER_KEY_FILE (stable private random key of 32+ bytes) and PRESUPRO_DRAFT_DB (private SQLite path). Provider, external hosting and client onboarding are pending. Draft creation is currently an internal repository operation.
 
 The calculate_estimate MCP adapter calls the fixed-price HTTP calculation route. An in-memory MCP client and ASGI transport verified three pricing cases, revision conflict and foreign draft rejection using injected test identity and storage. All 38 sandbox tests passed locally. Production identity, persistence, hosting and client onboarding remain pending.
 

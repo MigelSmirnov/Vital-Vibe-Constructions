@@ -1,13 +1,7 @@
 """Calculate the fixed-price projection of an authorized draft revision."""
-from dataclasses import dataclass
+from presupro_public.models import FixedDraft
 
-from presupro_public.calculation import FixedLine, calculate_fixed_estimate
-
-
-@dataclass(frozen=True)
-class FixedDraft:
-    revision: int
-    zones: list[list[FixedLine]]
+from presupro_public.calculation import calculate_fixed_estimate
 
 
 class RevisionConflict(Exception):

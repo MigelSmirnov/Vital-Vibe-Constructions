@@ -1,12 +1,8 @@
 """Fixed EUR net prices resolved by the server, with standard 21% IVA."""
-from dataclasses import dataclass
 from decimal import Decimal, ROUND_HALF_UP
 
 
-@dataclass(frozen=True)
-class FixedLine:
-    quantity: Decimal
-    net_unit_price: Decimal | None
+from presupro_public.models import FixedLine
 
 
 def calculate_fixed_estimate(zones: list[list[FixedLine]]) -> dict:

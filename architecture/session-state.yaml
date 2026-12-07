@@ -1,4 +1,4 @@
-version: 97
+version: 98
 updated_at: 2026-12-07
 presupro_public_pilot:
   branch: agent/presupro-public
@@ -18,6 +18,10 @@ presupro_public_pilot:
     fixed_price_cases: 3
     api_and_mcp_integration: verified-in-process
     sandbox_tests_after_mcp: 38
+    authenticated_mcp: verified-via-local-streamable-http
+    storage: owner-scoped-expiring-sqlite-drafts
+    tests_after_authenticated_storage: 40
+    external_provider_and_deployment: pending
     export_integration: pending
   deployment_performed: false
   discovery:

@@ -199,6 +199,7 @@
     "fastapi",
     "httpx",
     "mcp",
-    "pydantic"
+    "pydantic",
+    "jwt"
   ]
 }
