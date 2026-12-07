@@ -194,5 +194,11 @@
     "MCP HTTP dependency is not a Python import.",
     "R14 repricing operation and batch lookup contracts pending.",
     "External dependency allowlist and rule-to-test mapping pending checker phase."
+  ],
+  "external_dependencies": [
+    "fastapi",
+    "httpx",
+    "mcp",
+    "pydantic"
   ]
 }

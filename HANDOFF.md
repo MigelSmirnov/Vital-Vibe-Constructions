@@ -1,6 +1,6 @@
 # HANDOFF
 
-Version: 92
+Version: 93
 Updated: 2026-12-07
 
 ## Session rule
@@ -13,6 +13,8 @@ Every working session must end by updating:
 This is a living handoff. Historical detail belongs in commits and architecture artifacts.
 
 ## PresuPro Public — 2026-12-07
+
+The calculate_estimate MCP adapter calls the fixed-price HTTP calculation route. An in-memory MCP client and ASGI transport verified three pricing cases, revision conflict and foreign draft rejection using injected test identity and storage. All 38 sandbox tests passed locally. Production identity, persistence, hosting and client onboarding remain pending.
 
 Added the experimental fixed net EUR calculation with standard 21% IVA. Missing prices keep zone/item references and explicit zero is priced. All 37 sandbox tests passed locally, including three fixed-price cases; architecture and index freshness checks passed. Line amounts and IVA use decimal half-up rounding to cents for this slice. API and export integration remain pending.
 

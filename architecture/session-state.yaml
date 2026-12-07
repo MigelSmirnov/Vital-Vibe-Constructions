@@ -1,4 +1,4 @@
-version: 96
+version: 97
 updated_at: 2026-12-07
 presupro_public_pilot:
   branch: agent/presupro-public
@@ -16,7 +16,9 @@ presupro_public_pilot:
     scope: resolved-fixed-net-eur-standard-iva
     sandbox_tests_passed_locally: 37
     fixed_price_cases: 3
-    api_and_export_integration: pending
+    api_and_mcp_integration: verified-in-process
+    sandbox_tests_after_mcp: 38
+    export_integration: pending
   deployment_performed: false
   discovery:
     private_read_access: confirmed
