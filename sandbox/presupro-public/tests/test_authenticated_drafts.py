@@ -74,3 +74,39 @@ class AuthenticatedDraftTests(unittest.IsolatedAsyncioTestCase):
                 async with self.client(token) as client:
                     response = await client.post(self.url, json={})
                     self.assertEqual(response.status_code, expected)
+
+    async def test_create_then_calculate(self):
+        args = {"request_id": "c1aa89a1-2be2-4421-b143-1ab98c3ce681", "zones": [[
+            {"kind": "material", "name": "Tile", "unit": "m2", "quantity": "2",
+             "user_net_unit_price_eur": "50"},
+            {"kind": "labor", "name": "Install", "unit": "h", "quantity": "1"}]]}
+        async with self.app.router.lifespan_context(self.app):
+            async with self.client(self.token(scope="drafts:read drafts:write")) as client:
+                async with streamable_http_client(self.url, http_client=client) as (reader, writer, _):
+                    async with ClientSession(reader, writer) as session:
+                        await session.initialize()
+                        created = await session.call_tool("create_estimate", args)
+                        self.assertFalse(created.isError)
+                        draft = created.structuredContent
+                        replay = await session.call_tool("create_estimate", args)
+                        self.assertEqual(replay.structuredContent, draft)
+                        result = await session.call_tool("calculate_estimate", {
+                            "estimate_id": draft["estimate_id"], "expected_revision": draft["revision"]})
+                        self.assertEqual(result.structuredContent["known_totals"]["gross"], "121.00")
+                        self.assertEqual(result.structuredContent["unpriced_items"], [
+                            {"zone_index": 0, "item_index": 1, "reason": "missing_price"}])
+                        args["zones"][0][0]["quantity"] = "3"
+                        conflict = await session.call_tool("create_estimate", args)
+                        self.assertTrue(conflict.isError)
+                        self.assertIn("conflict", conflict.content[0].text)
+                        args["zones"][0][1]["user_net_unit_price_eur"] = "50"
+                        invalid = await session.call_tool("create_estimate", args)
+                        self.assertTrue(invalid.isError)
+                        del args["zones"][0][1]["user_net_unit_price_eur"]
+            async with self.client(self.token()) as client:
+                async with streamable_http_client(self.url, http_client=client) as (reader, writer, _):
+                    async with ClientSession(reader, writer) as session:
+                        await session.initialize()
+                        denied = await session.call_tool("create_estimate", args)
+                        self.assertTrue(denied.isError)
+                        self.assertIn("write access required", denied.content[0].text)

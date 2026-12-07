@@ -1,4 +1,4 @@
-version: 98
+version: 99
 updated_at: 2026-12-07
 presupro_public_pilot:
   branch: agent/presupro-public
@@ -21,6 +21,8 @@ presupro_public_pilot:
     authenticated_mcp: verified-via-local-streamable-http
     storage: owner-scoped-expiring-sqlite-drafts
     tests_after_authenticated_storage: 40
+    create_then_calculate: verified-via-local-streamable-http
+    tests_after_creation: 41
     external_provider_and_deployment: pending
     export_integration: pending
   deployment_performed: false

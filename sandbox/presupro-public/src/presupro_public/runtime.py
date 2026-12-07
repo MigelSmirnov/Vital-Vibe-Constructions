@@ -11,10 +11,10 @@ from mcp.server.auth.settings import AuthSettings
 from mcp.server.fastmcp import FastMCP
 from mcp.server.transport_security import TransportSecuritySettings
 
-from presupro_public.api import calculation_router
+from presupro_public.api import calculation_router, creation_router
 from presupro_public.draft_repository import DraftRepository
 from presupro_public.identity import DraftTokenVerifier
-from presupro_public.mcp import register_calculation
+from presupro_public.mcp import register_calculation, register_creation
 
 
 def current_owner() -> str:
@@ -22,6 +22,13 @@ def current_owner() -> str:
     if token is None or not token.subject or "drafts:read" not in token.scopes:
         raise HTTPException(403, "Draft read access required")
     return token.subject
+
+
+def current_write_owner() -> str:
+    owner = current_owner()
+    if "drafts:write" not in get_access_token().scopes:
+        raise HTTPException(403, "Draft write access required")
+    return owner
 
 
 def create_app(*, issuer: str, resource: str, public_key: str, owner_key: bytes, database: Path):
@@ -33,7 +40,8 @@ def create_app(*, issuer: str, resource: str, public_key: str, owner_key: bytes,
     verifier = DraftTokenVerifier(issuer, resource, public_key, owner_key)
     repo = DraftRepository(database)
     router = calculation_router(current_owner, repo.load_active)
-    api = FastAPI(routes=router.routes)
+    creation = creation_router(current_write_owner, repo.create_once)
+    api = FastAPI(routes=[*router.routes, *creation.routes])
     client = AsyncClient(transport=ASGITransport(app=api), base_url="https://presupro.internal")
 
     server = FastMCP("PresuPro", token_verifier=verifier, stateless_http=True, json_response=True,
@@ -42,6 +50,7 @@ def create_app(*, issuer: str, resource: str, public_key: str, owner_key: bytes,
                      transport_security=TransportSecuritySettings(
                          allowed_hosts=[address.netloc], allowed_origins=[f"https://{address.netloc}"]))
     register_calculation(server, lambda: client)
+    register_creation(server, lambda: client)
     app = server.streamable_http_app()
     original_lifespan = app.router.lifespan_context
 

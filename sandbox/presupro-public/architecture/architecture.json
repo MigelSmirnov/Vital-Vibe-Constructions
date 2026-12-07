@@ -131,7 +131,9 @@
     },
     "mcp": {
       "path": "presupro_public/mcp",
-      "allowed_dependencies": [],
+      "allowed_dependencies": [
+        "models"
+      ],
       "owns_rules": []
     },
     "runtime": {

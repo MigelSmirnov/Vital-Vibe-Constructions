@@ -1,3 +1,5 @@
+from uuid import UUID
+from presupro_public.models import DraftZones
 from typing import Annotated, Any, Callable
 
 from httpx import AsyncClient, RequestError
@@ -24,4 +26,24 @@ def register_calculation(server: FastMCP, current_api_client: Callable[[], Async
             messages = {401: "Authentication required", 403: "Access denied",
                         404: "Estimate not found", 409: "Estimate revision changed"}
             raise ValueError(messages.get(response.status_code, "Calculation unavailable"))
+        return response.json()
+
+
+def register_creation(server: FastMCP, current_api_client: Callable[[], AsyncClient]):
+    @server.tool()
+    async def create_estimate(request_id: UUID, zones: DraftZones) -> dict[str, Any]:
+        """Create a private EUR draft. Supply one UUID per creation and reuse on retry.
+        Each zone is an ordered list of items. Only user-provided net material prices are accepted.
+        Omit unknown prices. Use the returned estimate_id and revision with calculate_estimate.
+        """
+        body = {"request_id": str(request_id),
+                "zones": [[item.model_dump(mode="json") for item in zone] for zone in zones]}
+        try:
+            response = await current_api_client().post("/estimates", json=body, follow_redirects=False)
+        except RequestError:
+            raise ValueError("Estimate service unavailable; retry with the same request_id") from None
+        if response.status_code != 201:
+            messages = {403: "Draft write access required", 409: "Creation request conflict",
+                        422: "Invalid draft input", 429: "Active draft limit reached"}
+            raise ValueError(messages.get(response.status_code, "Creation unavailable"))
         return response.json()

@@ -15,7 +15,7 @@
 
 ## Текущая точка
 
-- PresuPro: серверная функция для фиксированных нетто-цен EUR и IVA 21% готова. 37 локальных тестов прошли. Операция подключена через HTTP и MCP, локально прошли 38 тестов. Проверка токенов и SQLite подключены к MCP; 40 тестов прошли локально. Для внешнего клиента остаются провайдер входа, размещение и создание черновика через MCP.
+- PresuPro: серверная функция для фиксированных нетто-цен EUR и IVA 21% готова. 37 локальных тестов прошли. Операция подключена через HTTP и MCP, локально прошли 38 тестов. Проверка токенов и SQLite подключены к MCP; 40 тестов прошли локально. Создание и расчёт черновика проверены через MCP, 41 тест прошёл локально. Для внешнего клиента остаются провайдер входа и размещение.
 
 - PresuPro: added read-only local discovery orchestrator (c3533ea) and six synthetic tests (8509014). Uses canonical module paths, existing AST visitor, uppercase constant declarations, spec slice and reconciliation; lists JS files for separate review. Reports private evidence to stdout only. CI and real private checkout execution pending; no inventory completion or migration approval. Next: verify CI, run on pinned private checkout with report outside public repo, review signatures and dependencies.
 

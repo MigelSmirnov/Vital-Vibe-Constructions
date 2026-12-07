@@ -1,9 +1,11 @@
+from uuid import UUID
 from typing import Annotated, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Path
 from pydantic import BaseModel, ConfigDict, Field
 
 from presupro_public.estimate_service import FixedDraft, RevisionConflict, calculate_revision
+from presupro_public.models import DraftQuotaExceeded, DraftZones, RequestConflict
 
 
 class CalculationRequest(BaseModel):
@@ -30,5 +32,27 @@ def calculation_router(verified_owner: Callable, load_active_draft: Callable[[st
         # Encode currency amounts as exact decimal strings at the wire boundary.
         totals = result["known_totals"]
         return {**result, "known_totals": {key: str(value) for key, value in totals.items()}}
+
+    return router
+
+
+class CreateDraftRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    request_id: UUID
+    zones: DraftZones
+
+
+def creation_router(write_owner: Callable, create_once: Callable):
+    router = APIRouter()
+
+    @router.post("/estimates", status_code=201)
+    def create(request: CreateDraftRequest, owner: str = Depends(write_owner)) -> dict:
+        zones = [[item.snapshot() for item in zone] for zone in request.zones]
+        try:
+            return create_once(owner, str(request.request_id), zones)
+        except DraftQuotaExceeded:
+            raise HTTPException(429, "Active draft limit reached") from None
+        except RequestConflict:
+            raise HTTPException(409, "Creation request conflicts with an earlier request") from None
 
     return router

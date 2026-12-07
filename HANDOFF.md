@@ -1,6 +1,6 @@
 # HANDOFF
 
-Version: 94
+Version: 95
 Updated: 2026-12-07
 
 ## Session rule
@@ -13,6 +13,8 @@ Every working session must end by updating:
 This is a living handoff. Historical detail belongs in commits and architecture artifacts.
 
 ## PresuPro Public — 2026-12-07
+
+The authenticated create_estimate MCP tool writes a private fixed-price draft and returns its id, revision and expiry. Requires drafts:read and drafts:write. The same request UUID and payload replay the original creation. The server accepts user-provided material prices in net EUR and leaves unresolved work rates unpriced. A local Streamable HTTP test created and calculated a draft, verified retry, conflict, labor override rejection and read-only access rejection. All 41 sandbox tests passed. Hosting and external OAuth onboarding remain pending.
 
 Authenticated Streamable HTTP calculation and owner-scoped SQLite draft reads passed 40 local tests. The ASGI factory is `presupro_public.runtime:from_environment` (use `--factory --app-dir src` from the sandbox). Configure PRESUPRO_ISSUER, PRESUPRO_RESOURCE (HTTPS /mcp URL), PRESUPRO_PUBLIC_KEY_FILE (issuer RS256 public PEM), PRESUPRO_OWNER_KEY_FILE (stable private random key of 32+ bytes) and PRESUPRO_DRAFT_DB (private SQLite path). Provider, external hosting and client onboarding are pending. Draft creation is currently an internal repository operation.
 
