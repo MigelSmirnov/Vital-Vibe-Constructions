@@ -47,3 +47,15 @@ Additional proposed synthetic checks (not executed):
 | P14 | Updating a draft preserves identity and distinguishes omitted fields from explicit empty collections; no implicit repricing. |
 
 These are proposed acceptance checks, not approved signatures or a rounding-policy change. Detailed upstream callable evidence must remain private. Inventory remains incomplete; no parity or runtime gate passed in this session.
+
+## P03, P11 and P12 — one draft before and after pricing
+
+Use one material at EUR 100 net and one hour of labor. Both quantities are one, IVA is 21%, and waste and adjustments are zero. The labor rates below are synthetic approved fixture values. P06 still applies to caller overrides.
+
+| Labor price | Expected estimate | Expected labor row in the calculation and PDF/XLSX |
+|---|---|---|
+| Absent | Incomplete, one unresolved line. Known net EUR 100.00, IVA EUR 21.00, known gross EUR 121.00. | Unit price and line amount marked as unknown. |
+| EUR 50 net | Complete. Net EUR 150.00, IVA EUR 31.50, gross EUR 181.50. | Unit price and net line amount EUR 50.00. |
+| Explicit EUR 0 | Complete. Net EUR 100.00, IVA EUR 21.00, gross EUR 121.00. | Numeric zero for both price and amount. |
+
+Recalculate and regenerate both exports after each change. Check completeness and the labor row as well as the gross amount. The absent and zero cases have the same numeric gross for known lines. Any client displaying the calculation should preserve the server's completeness result. These are acceptance expectations for the public implementation.
