@@ -1,5 +1,5 @@
-version: 95
-updated_at: 2026-12-04
+version: 96
+updated_at: 2026-12-07
 presupro_public_pilot:
   branch: agent/presupro-public
   status: discovery-in-progress
@@ -11,7 +11,12 @@ presupro_public_pilot:
   readiness: blocked-pending-product-evidence
   checker_commit: 13eef28c46a9cbeb40801d4998058f5831f790ee
   tooling_ci_run: 47119794086
-  generated_graph: not-run-no-application-source
+  generated_graph: verified-for-fixed-calculation
+  fixed_calculation:
+    scope: resolved-fixed-net-eur-standard-iva
+    sandbox_tests_passed_locally: 37
+    fixed_price_cases: 3
+    api_and_export_integration: pending
   deployment_performed: false
   discovery:
     private_read_access: confirmed

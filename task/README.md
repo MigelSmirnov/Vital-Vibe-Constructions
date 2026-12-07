@@ -15,6 +15,8 @@
 
 ## Текущая точка
 
+- PresuPro: серверная функция для фиксированных нетто-цен EUR и IVA 21% готова. 37 локальных тестов прошли. Следующий шаг — интеграция с операцией расчёта.
+
 - PresuPro: added read-only local discovery orchestrator (c3533ea) and six synthetic tests (8509014). Uses canonical module paths, existing AST visitor, uppercase constant declarations, spec slice and reconciliation; lists JS files for separate review. Reports private evidence to stdout only. CI and real private checkout execution pending; no inventory completion or migration approval. Next: verify CI, run on pinned private checkout with report outside public repo, review signatures and dependencies.
 
 - PresuPro: reconciliation CI success (run 47393411473). Read-only preliminary top-level declaration comparison covered all 24 canonical module paths. This was a connector text scan, not execution of AST reconciliation; constants, nested callables, signatures, dependencies and non-spec files remain to be reviewed. Detailed findings remain private. Next: run actual AST reconciliation on a pinned private checkout with explicit owner mapping; complete full-tree inventory. No product or deployment changes.

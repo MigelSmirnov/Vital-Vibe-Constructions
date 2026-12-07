@@ -1,7 +1,7 @@
 # HANDOFF
 
-Version: 91
-Updated: 2026-12-04
+Version: 92
+Updated: 2026-12-07
 
 ## Session rule
 
@@ -11,6 +11,10 @@ Every working session must end by updating:
 - `architecture/session-state.yaml`
 
 This is a living handoff. Historical detail belongs in commits and architecture artifacts.
+
+## PresuPro Public — 2026-12-07
+
+Added the experimental fixed net EUR calculation with standard 21% IVA. Missing prices keep zone/item references and explicit zero is priced. All 37 sandbox tests passed locally, including three fixed-price cases; architecture and index freshness checks passed. Line amounts and IVA use decimal half-up rounding to cents for this slice. API and export integration remain pending.
 
 ## PresuPro Public — 2026-12-03
 
