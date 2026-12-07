@@ -29,6 +29,24 @@ get_work_rate/get_package expose reviewed requirement definitions. calculate_est
 ## Mutation and calculation semantics
 Batch creation/update should preserve original aggregate behavior where applicable. Exact patch vs replacement semantics, idempotency, concurrency revision, quota and expiry rules must be closed before implementation. Calculation is server-authoritative and must not silently mutate draft or reprice catalog version. Whether calculation result is persisted remains open. Export and handoff must reference the same authoritative revision and not trust model-supplied totals.
 
+## Calculation result for missing and fixed prices
+
+Proposed logical fields of `calculate_estimate` for one draft revision:
+
+- `known_totals` contains currency and the net, IVA and gross amounts attributable to fully priced lines in this fixed-price case. When any required price is absent, clients label these amounts as partial.
+- `complete` is false while any required line remains unresolved. A resolved zero counts as priced. Bounds, assumptions, missing facts and tax uncertainty keep their existing R05/R13 semantics. An empty list of unpriced lines alone cannot establish completeness.
+- `unpriced_items` identifies each line whose applicable price remains unknown after price resolution. Each entry locates the zone and item in the returned draft revision and gives a reason. The examples use zero-based indexes scoped to that revision. The line's monetary values remain unknown. An approved zero rate yields numeric zero and no entry.
+
+The editor and exports consume the server result for the same revision, including its completeness and affected lines. The following three projections correspond, in order, to absent, EUR 50 and explicit EUR 0 labor rates in the [two-line acceptance case](architecture/calculation-verification.md). Example monetary values are in EUR. Wire encoding is deferred.
+
+```json
+[
+  {"known_totals":{"currency":"EUR","net":100,"iva":21,"gross":121},"complete":false,"unpriced_items":[{"zone_index":0,"item_index":1,"reason":"missing_price"}]},
+  {"known_totals":{"currency":"EUR","net":150,"iva":31.50,"gross":181.50},"complete":true,"unpriced_items":[]},
+  {"known_totals":{"currency":"EUR","net":100,"iva":21,"gross":121},"complete":true,"unpriced_items":[]}
+]
+```
+
 ## Errors
 Proposed stable classes: invalid input, unauthenticated, not found (including foreign/expired draft to avoid enumeration), revision conflict, quota/rate limit, catalog unavailable, export failure. Missing price/requirements are normal incomplete calculation results, not necessarily transport errors. No stack traces, private data or credentials in responses.
 
