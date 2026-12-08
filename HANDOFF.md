@@ -1,6 +1,6 @@
 # HANDOFF
 
-Version: 96
+Version: 97
 Updated: 2026-12-08
 
 ## Session rule
@@ -14,7 +14,7 @@ This is a living handoff. Historical detail belongs in commits and architecture 
 
 ## PresuPro Public — 2026-12-08
 
-Commit `cd4c7f45` passed 41 sandbox tests plus architecture and index freshness checks on the VPS. An isolated Uvicorn container served HTTPS on its own loopback. A separate MCP client using a test issuer verified creation, idempotent retry, EUR 100.00 net / 21.00 IVA / 121.00 gross, anonymous rejection, foreign draft denial and read-only write denial. The staging endpoint has no published port. Public hosting and external OAuth onboarding remain pending. Migration readiness still reports missing evidence and unverified dispositions.
+Commit `cd4c7f45` passed 41 sandbox tests plus architecture and index freshness checks on the VPS. An isolated Uvicorn container served HTTPS on its own loopback. A separate MCP client using a test issuer verified creation, idempotent retry, EUR 100.00 net / 21.00 IVA / 121.00 gross, anonymous rejection, foreign draft denial and read-only write denial. The staging endpoint has no published port. Public hosting and external OAuth onboarding remain pending. Migration readiness still reports missing evidence and unverified dispositions. [VPS verification report](sandbox/presupro-public/architecture/vps-validation-2026-12-08.md)
 
 ## PresuPro Public — 2026-12-07
 

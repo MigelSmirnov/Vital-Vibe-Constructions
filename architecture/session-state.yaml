@@ -1,4 +1,4 @@
-version: 100
+version: 101
 updated_at: 2026-12-08
 presupro_public_pilot:
   branch: agent/presupro-public
@@ -27,6 +27,7 @@ presupro_public_pilot:
     export_integration: pending
   deployment_performed: true
   vps_validation:
+    report: sandbox/presupro-public/architecture/vps-validation-2026-12-08.md
     tested_commit: cd4c7f45d422268c74476172a51bf28fc6708fc7
     exposure: isolated-container-loopback
     sandbox_tests_passed: 41
