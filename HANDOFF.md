@@ -1,7 +1,7 @@
 # HANDOFF
 
-Version: 95
-Updated: 2026-12-07
+Version: 96
+Updated: 2026-12-08
 
 ## Session rule
 
@@ -11,6 +11,10 @@ Every working session must end by updating:
 - `architecture/session-state.yaml`
 
 This is a living handoff. Historical detail belongs in commits and architecture artifacts.
+
+## PresuPro Public — 2026-12-08
+
+Commit `cd4c7f45` passed 41 sandbox tests plus architecture and index freshness checks on the VPS. An isolated Uvicorn container served HTTPS on its own loopback. A separate MCP client using a test issuer verified creation, idempotent retry, EUR 100.00 net / 21.00 IVA / 121.00 gross, anonymous rejection, foreign draft denial and read-only write denial. The staging endpoint has no published port. Public hosting and external OAuth onboarding remain pending. Migration readiness still reports missing evidence and unverified dispositions.
 
 ## PresuPro Public — 2026-12-07
 

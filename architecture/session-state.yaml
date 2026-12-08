@@ -1,5 +1,5 @@
-version: 99
-updated_at: 2026-12-07
+version: 100
+updated_at: 2026-12-08
 presupro_public_pilot:
   branch: agent/presupro-public
   status: discovery-in-progress
@@ -23,9 +23,16 @@ presupro_public_pilot:
     tests_after_authenticated_storage: 40
     create_then_calculate: verified-via-local-streamable-http
     tests_after_creation: 41
-    external_provider_and_deployment: pending
+    external_provider_and_public_deployment: pending
     export_integration: pending
-  deployment_performed: false
+  deployment_performed: true
+  vps_validation:
+    tested_commit: cd4c7f45d422268c74476172a51bf28fc6708fc7
+    exposure: isolated-container-loopback
+    sandbox_tests_passed: 41
+    architecture_and_index: passed
+    tls_mcp_smoke: passed-with-test-issuer
+    migration_readiness: blocked
   discovery:
     private_read_access: confirmed
     reported_python_js_files: 54
