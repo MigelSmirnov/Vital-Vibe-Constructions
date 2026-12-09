@@ -6,6 +6,8 @@
 
 Владелец сообщил домен `dev-ym5bxjl2x772n60l.eu.auth0.com` и подтвердил добавление `drafts:read` и `drafts:write` в API PresuPro. На VPS получить `https://dev-ym5bxjl2x772n60l.eu.auth0.com/.well-known/openid-configuration`, сверить `issuer` с ожидаемым `https://dev-ym5bxjl2x772n60l.eu.auth0.com/` и взять `jwks_uri` из ответа. Проверка discovery и реального токена остаётся за локальной сессией.
 
+Владелец проверил в Tenant Settings → Advanced: Resource Parameter Compatibility Profile уже включён.
+
 ## Подготовить Auth0 в аккаунте владельца
 
 1. Создать выделенный tenant для пилота. Согласовать регион с владельцем при создании. Записать публичный issuer из поля `issuer` документа `/.well-known/openid-configuration`, включая завершающий слеш. Включить пользовательский способ входа для тестовых аккаунтов.
